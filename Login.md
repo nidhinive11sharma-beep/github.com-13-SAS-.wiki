@@ -1,120 +1,79 @@
 Welcome to the github.com-13-SAS- wiki!
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Page</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-            background-color: #f0f2f5;
-        }
-        .login-container {
-            background-color: white;
-            padding: 2rem;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-            width: 100%;
-            max-width: 400px;
-        }
-        h2 {
-            text-align: center;
-            color: #333;
-        }
-        .form-group {
-            margin-bottom: 1rem;
-        }
-        label {
-            display: block;
-            margin-bottom: 0.5rem;
-            color: #333;
-        }
-        select, input[type="email"], input[type="password"] {
-            width: 100%;
-            padding: 0.75rem;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            font-size: 1rem;
-        }
-        button {
-            width: 100%;
-            padding: 0.75rem;
-            background-color: #007bff;
-            color: white;
-            border: none;
-            border-radius: 4px;
-            font-size: 1rem;
-            cursor: pointer;
-        }
-        button:hover {
-            background-color: #0056b3;
-        }
-        .forgot-password, .register {
-            text-align: center;
-            margin-top: 1rem;
-        }
-        .forgot-password a, .register a {
-            color: #007bff;
-            text-decoration: none;
-        }
-        .forgot-password a:hover, .register a:hover {
-            text-decoration: underline;
-        }
-    </style>
-</head>
-<body>
-    <div class="login-container">
-        <h2>Login</h2>
-        <form id="loginForm">
-            <div class="form-group">
-                <label for="userType">User Type</label>
-                <select id="userType" name="userType" required>
-                    <option value="" disabled selected>Select user type</option>
-                    <option value="admin">Administrator</option>
-                    <option value="teachers">Teachers</option>
-                    <option value="studentrs">Students</option>
-                    <option value="parents">Parents</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" required>
-            </div>
-            <div class="form-group">
-                <label for="password">Password</label>
-                <input type="password" id="password" name="password" required>
-            </div>
-            <button type="submit">Login</button>
-            <div class="forgot-password">
-                <a href="#">Forgot Password!</a>
-            </div>
-            <div class="register">
-                <a href="#" id="registerButton">Register Me</a>
-            </div>
-        </form>
-    </div>
-    <script>
-        document.getElementById('loginForm').addEventListener('submit', function(event) {
-            event.preventDefault();
-            const userType = document.getElementById('userType').value;
-            const email = document.getElementById('email').value;
-            const password = document.getElementById('password').value;
-            console.log('User Type:', userType);
-            console.log('Email:', email);
-            console.log('Password:', password);
-            alert('Login attempt with: ' + userType + ', ' + email);
-        });
+import javax.swing.*; // For GUI components
+import java.awt.*; // For layout and fonts
+import java.awt.event.*; // For button clicks
 
-        document.getElementById('registerButton').addEventListener('click', function(event) {
-            event.preventDefault();
-            alert('Redirecting to registration page...');
+public class SimpleLoginPage {
+    public static void main(String[] args) {
+        // Create the main window
+        JFrame frame = new JFrame("Login Page");
+        frame.setSize(300, 250); // Small window size
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // Close when exit
+        frame.setLayout(new FlowLayout()); // Simple layout: components in a row
+
+        // Title label
+        Label title = new Label("Log in");
+        title.setFont(new Font("Arial", Font.BOLD, 20)); // Bigger font for title
+        frame.add(title);
+
+        // User type dropdown
+        Label userLabel = new Label("User Type:");
+        String[] types = {"Select", "Administrative", "Teacher","Student","Parent"}; 
+        ComboBox<String> userType = new ComboBox<>(types);
+        frame.add(userLabel);
+        frame.add(userType);
+
+        // Email field
+        JLabel emailLabel = new JLabel("Email:");
+        JTextField emailField = new JTextField(15); // 15 characters wide
+        frame.add(emailLabel);
+        frame.add(emailField);
+
+        // Password field
+        JLabel passwordLabel = new JLabel("Password:");
+        JPasswordField passwordField = new JPasswordField(15); // Hidden text
+        frame.add(passwordLabel);
+        frame.add(passwordField);
+
+        // Login button
+        JButton loginButton = new JButton("Login");
+        loginButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                // Get input values
+                String type = (String) userType.getSelectedItem();
+                String email = emailField.getText();
+                String password = new String(passwordField.getPassword());
+
+                // Basic check for empty fields
+                if (type.equals("Select") || email.isEmpty() || password.isEmpty()) {
+                    JOptionPane.showMessageDialog(frame, "Please fill all fields!");
+                } else {
+                    JOptionPane.showMessageDialog(frame, "Logging in as " + type + ": " + email);
+                }
+            }
         });
-    </script>
-</body>
-</html>
+        frame.add(loginButton);
+
+        // Forgot Password label (clickable)
+        JLabel forgotLabel = new JLabel("Forgot Password?");
+        forgotLabel.setForeground(Color.BLUE); // Blue text like a link
+        forgotLabel.addMouseListener(new MouseAdapter() {
+            public void mouseClicked(MouseEvent e) {
+                JOptionPane.showMessageDialog(frame, "Password recovery clicked!");
+            }
+        });
+        frame.add(forgotLabel);
+
+        // Register button
+        JButton registerButton = new JButton("Register Me");
+        registerButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                JOptionPane.showMessageDialog(frame, "Go to registration!");
+            }
+        });
+        frame.add(registerButton);
+
+        // Show the window
+        frame.setVisible(true);
+    }
+}
